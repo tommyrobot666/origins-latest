@@ -2,8 +2,6 @@ package io.github.apace100.apoli.component;
 
 import io.github.apace100.apoli.Apoli;
 import io.github.apace100.apoli.data.TypedDataObjectFactory;
-import io.github.apace100.apoli.mixin.TagValueInputAccessor;
-import io.github.apace100.apoli.mixin.TagValueOutputAccessor;
 import io.github.apace100.apoli.power.MultiplePower;
 import io.github.apace100.apoli.power.Power;
 import io.github.apace100.apoli.power.PowerConfiguration;
@@ -12,17 +10,12 @@ import io.github.apace100.apoli.power.type.PowerType;
 import io.github.apace100.apoli.util.GainedPowerCriterion;
 import io.github.apace100.calio.data.SerializableData;
 import it.unimi.dsi.fastutil.objects.*;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.nbt.Tag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.TagValueInput;
 
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -282,7 +275,7 @@ public class PowerHolderComponentImpl implements PowerHolderComponent {
 
             try {
 
-                Power.DataEntry powerDataEntry = Power.DataEntry.CODEC.read(NbtOps.INSTANCE, ((TagValueInputAccessor) (TagValueInput) powerTag).input()).getOrThrow();
+                Power.DataEntry powerDataEntry = powerTag.read("data", Power.DataEntry.CODEC.codec()).orElseThrow();
                 PowerReference powerReference = powerDataEntry.powerReference();
 
                 try {
@@ -334,18 +327,11 @@ public class PowerHolderComponentImpl implements PowerHolderComponent {
             PowerConfiguration<?> typeConfig = power.getType().getConfig();
             PowerReference powerReference = PowerReference.of(power.getId());
 
-            Power.DataEntry.CODEC.codec().encodeStart(NbtOps.INSTANCE, new Power.DataEntry(typeConfig, powerReference, powerType.toTag(), powerSources.get(power)))
-                .mapError(err -> "Error encoding power \"" + power.getId() + "\" to NBT of entity " + owner.getName().getString() + " (UUID: " + owner.getStringUUID() + ") (skipping): " + err)
-                .resultOrPartial(Apoli.LOGGER::warn)
-                .ifPresent((tag) -> setWriteValueInternalTag(tag,powerTag));
-
+            powerTag.store("data",Power.DataEntry.CODEC.codec(),new Power.DataEntry(typeConfig, powerReference, powerType.toTag(), powerSources.get(power)));
         });
 
     }
 
-    private static void setWriteValueInternalTag(Tag tag, ValueOutput powerTag) {
-        ((TagValueOutputAccessor) (TagValueOutput) powerTag).output((CompoundTag) tag);
-    }
 
     @Override
     public void writeSyncPacket(RegistryFriendlyByteBuf buf, ServerPlayer recipient) {

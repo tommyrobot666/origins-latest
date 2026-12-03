@@ -1,6 +1,7 @@
 {
 	"type": "apoli:action_on_key_press",
 	"entity_action": {
+		"type": "apoli:fire_projectile",
 		"entity_type": "origins:enderian_pearl",
 		"sound": "minecraft:entity.ender_pearl.throw",
 		"speed": 1.5,

@@ -17,8 +17,6 @@
     "ScreenHandlerAccessor",
     "ServerPlayerGameModeAccessor",
     "SlotRangesAccessor",
-    "TagValueInputAccessor",
-    "TagValueOutputAccessor",
     "TranslatableTextContentAccessor",
     "internal.DefaultAttributeContainerAccessor",
     "internal.DefaultAttributeRegistryAccessor"
