@@ -23,6 +23,7 @@
   ],
   "client": [
     "ClientPlayerAccessor",
+    "HudMixin",
     "KeyBindingAccessor",
     "MinecraftClientMixin",
     "MultiPlayerGameModeAccessor"

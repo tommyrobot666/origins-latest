@@ -7,7 +7,7 @@
 //import net.fabricmc.api.Environment;
 //import net.minecraft.client.Minecraft;
 //import net.minecraft.client.font.TextRenderer;
-//import net.minecraft.client.gui.DrawContext;
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
 //import net.minecraft.client.toast.ToastManager;
 //import net.minecraft.world.item.ItemStack;
 //import net.minecraft.text.OrderedText;
@@ -69,7 +69,7 @@
 //    }
 //
 //    @Override
-//    public Visibility draw(int x, int y, DrawContext context, ToastManager manager, long startTime) {
+//    public Visibility draw(int x, int y, GuiGraphicsExtractor context, ToastManager manager, long startTime) {
 //
 //        TextRenderer textRenderer = manager.getMinecraft().textRenderer;
 //        int alphaShift = Mth.floor(Mth.clamp((float) Math.abs(alphaShiftEnd - startTime) / 300, 0.0, 1.0) * 255.0f) << 24 | 67108864;

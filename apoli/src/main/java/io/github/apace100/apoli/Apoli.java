@@ -1,3 +1,5 @@
+// TODO very usefull: https://mappings.dev/1.21.1/
+
 package io.github.apace100.apoli;
 
 import io.github.apace100.apoli.action.type.BiEntityActionTypes;

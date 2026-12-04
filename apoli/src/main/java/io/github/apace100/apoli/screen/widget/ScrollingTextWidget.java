@@ -4,7 +4,7 @@
 //import net.fabricmc.api.EnvType;
 //import net.fabricmc.api.Environment;
 //import net.minecraft.client.font.TextRenderer;
-//import net.minecraft.client.gui.DrawContext;
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
 //import net.minecraft.client.gui.widget.AbstractTextWidget;
 //import net.minecraft.network.chat.Component;
 //import net.minecraft.util.Util;
@@ -28,7 +28,7 @@
 //    }
 //
 //    @Override
-//    public void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
+//    public void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
 //
 //        int left = this.getX() + 2;
 //        int right = this.getX() + this.getWidth() - 2;
@@ -44,7 +44,7 @@
 //        return false;
 //    }
 //
-//    protected static void drawScrollingText(DrawContext context, TextRenderer textRenderer, Component text, TextAlignment textAlignment, int left, int top, int right, int bottom, int color, boolean hasShadow) {
+//    protected static void drawScrollingText(GuiGraphicsExtractor context, TextRenderer textRenderer, Component text, TextAlignment textAlignment, int left, int top, int right, int bottom, int color, boolean hasShadow) {
 //
 //        int textWidth = textRenderer.getWidth(text);
 //
