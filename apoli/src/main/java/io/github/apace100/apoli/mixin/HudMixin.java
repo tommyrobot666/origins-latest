@@ -56,7 +56,7 @@ public abstract class HudMixin {
     private static void apoli$overrideFullArmorSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, 34, 9, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -64,7 +64,7 @@ public abstract class HudMixin {
     private static void apoli$overrideHalfArmorSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, 25, 9, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -72,7 +72,7 @@ public abstract class HudMixin {
     private static void apoli$overrideEmptyArmorSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, 16, 9, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -80,7 +80,7 @@ public abstract class HudMixin {
     private void apoli$overrideEmptyFoodSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, this.getCameraPlayer().hasEffect(MobEffects.HUNGER) ? 133 : 16, 27, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -88,7 +88,7 @@ public abstract class HudMixin {
     private void apoli$overrideFullFoodSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, this.getCameraPlayer().hasEffect(MobEffects.HUNGER) ? 88 : 52, 27, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -96,7 +96,7 @@ public abstract class HudMixin {
     private void apoli$overrideHalfFoodSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original, @Local Player player) {
         apoli$getOverrideHudTexturePower(player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, this.getCameraPlayer().hasEffect(MobEffects.HUNGER) ? 97 : 61, 27, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -104,7 +104,7 @@ public abstract class HudMixin {
     private void apoli$overrideBubbleSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(context, texture, x, y, 16, 18, width, height),
-            () -> original.call(context, texture, x, y, width, height)
+            () -> original.call(context, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -112,7 +112,7 @@ public abstract class HudMixin {
     private void apoli$overrideBurstingBubbleSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 25, 18, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -121,7 +121,7 @@ public abstract class HudMixin {
     private void apoli$overrideHeartSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original, @Local Hud.HeartType type, @Local boolean isHardcore, @Local boolean blinks, @Local boolean half) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawHeartTexture(instance, type, x, y, width, height, hardcore, blinking, half),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }*/
 
@@ -131,7 +131,7 @@ public abstract class HudMixin {
     private void apoli$overrideBaseExperienceBarSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 0, 64, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -139,7 +139,7 @@ public abstract class HudMixin {
     private void apoli$overrideProgressExperienceBarSprite(GuiGraphicsExtractor instance, Identifier texture, int i, int j, int k, int l, int x, int y, int width, int height, Operation<Void> original, @Local(ordinal = 1) int experienceProgress) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTextureRegion(instance, texture, i, j, k, l, 0, 69, x, y, width, height),
-            () -> original.call(instance, texture, i, j, k, l, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, i, j, k, l, x, y, width, height)
         );
     }*/
 
@@ -147,7 +147,7 @@ public abstract class HudMixin {
     private void apoli$overrideCrosshairSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 0, 0, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -156,7 +156,7 @@ public abstract class HudMixin {
     private void apoli$overrideFullCrosshairAttackIndicatorSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 68, 94, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -164,7 +164,7 @@ public abstract class HudMixin {
     private void apoli$overrideBaseCrosshairAttackIndicatorSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 36, 94, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -172,7 +172,7 @@ public abstract class HudMixin {
     private void apoli$overrideCrosshairAttackIndicatorProgressSprite(GuiGraphicsExtractor instance, Identifier texture, int i, int j, int k, int l, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTextureRegion(instance, texture, i, j, k, l, 52, 94, x, y, width, height),
-            () -> original.call(instance, texture, i, j, k, l, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, i, j, k, l, x, y, width, height)
         );
     }*/
 
@@ -182,7 +182,7 @@ public abstract class HudMixin {
     private void apoli$overrideBaseMountJumpBarSprite(GuiGraphicsExtractor context, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 0, 84, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -190,7 +190,7 @@ public abstract class HudMixin {
     private void apoli$overrideMountJumpBarProgressSprite(GuiGraphicsExtractor instance, Identifier texture, int i, int j, int k, int l, int x, int y, int width, int height, Operation<Void> original) {
        apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
            p -> p.drawTextureRegion(instance, texture, i, j, k, l, 0, 89, x, y, width, height),
-           () -> original.call(instance, texture, i, j, k, l, x, y, width, height)
+           () -> original.call(instance, renderPipeline, texture, i, j, k, l, x, y, width, height)
        );
    }*/
 
@@ -198,7 +198,7 @@ public abstract class HudMixin {
     private void apoli$overrideEmptyMountHeartSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 52, 9, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
    }
 
@@ -206,7 +206,7 @@ public abstract class HudMixin {
     private void apoli$overrideFullMountHeartSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 88, 9, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
@@ -214,7 +214,7 @@ public abstract class HudMixin {
     private void apoli$overrideHalfMountHeartSprite(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         apoli$getOverrideHudTexturePower(this.minecraft.player).ifPresentOrElse(
             p -> p.drawTexture(instance, texture, x, y, 97, 9, width, height),
-            () -> original.call(instance, texture, x, y, width, height)
+            () -> original.call(instance, renderPipeline, texture, x, y, width, height)
         );
     }
 
