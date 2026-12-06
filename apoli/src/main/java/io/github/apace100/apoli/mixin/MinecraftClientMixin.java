@@ -14,7 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.texture.TextureManager;
-//import net.minecraft.client.world.ClientWorld;
+//import net.minecraft.client.world.ClientLevel;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.world.entity.Entity;
 //import net.minecraft.resource.ReloadableResourceManagerImpl;

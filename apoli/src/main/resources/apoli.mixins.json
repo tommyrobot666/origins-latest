@@ -10,6 +10,7 @@
     "CraftingInventoryAccessor",
     "CraftingScreenHandlerAccessor",
     "EntityAccessor",
+    "EntityMixin",
     "ItemStackMixin",
     "LivingEntityAccessor",
     "RecipeManagerAccessor",
@@ -24,6 +25,7 @@
   "client": [
     "AvatarRendererMixin",
     "ClientPlayerAccessor",
+    "ClientPlayerMixin",
     "HudMixin",
     "HumanoidRenderStateMixin",
     "KeyBindingAccessor",

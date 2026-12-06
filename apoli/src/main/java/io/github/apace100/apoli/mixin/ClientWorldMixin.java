@@ -1,6 +1,6 @@
 //package io.github.apace100.apoli.mixin;
 //
-//import net.minecraft.client.world.ClientWorld;
+//import net.minecraft.client.world.ClientLevel;
 //import net.minecraft.registry.DynamicRegistryManager;
 //import net.minecraft.resources.ResourceKey;
 //import net.minecraft.core.Holder;
@@ -16,7 +16,7 @@
 //import java.util.function.BooleanSupplier;
 //import java.util.function.Supplier;
 //
-//@Mixin(ClientWorld.class)
+//@Mixin(ClientLevel.class)
 //public abstract class ClientWorldMixin extends Level {
 //
 //	protected ClientWorldMixin(MutableWorldProperties properties, ResourceKey<Level> registryRef, DynamicRegistryManager registryManager, Holder<DimensionType> dimensionEntry, Supplier<Profiler> profiler, boolean isClient, boolean debugWorld, long biomeAccess, int maxChainedNeighborUpdates) {

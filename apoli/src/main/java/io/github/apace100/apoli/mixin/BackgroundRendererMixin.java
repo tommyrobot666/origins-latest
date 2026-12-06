@@ -12,7 +12,7 @@
 //import net.minecraft.block.enums.FogType;
 //import net.minecraft.client.render.BackgroundRenderer;
 //import net.minecraft.client.render.Camera;
-//import net.minecraft.client.world.ClientWorld;
+//import net.minecraft.client.world.ClientLevel;
 //import net.minecraft.world.entity.Entity;
 //import net.minecraft.world.entity.LivingEntity;
 //import net.minecraft.world.entity.player.Player;
@@ -62,7 +62,7 @@
 //    }
 //
 //    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/BackgroundRenderer;getFogModifier(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/client/render/BackgroundRenderer$MobEffectFogModifier;"))
-//    private static void modifyFogColor(Camera camera, float tickDelta, ClientWorld world, int viewDistance, float skyDarkness, CallbackInfo ci) {
+//    private static void modifyFogColor(Camera camera, float tickDelta, ClientLevel world, int viewDistance, float skyDarkness, CallbackInfo ci) {
 //        if(camera.getFocusedEntity() instanceof LivingEntity) {
 //            if(PowerHolderComponent.getPowerTypes(camera.getFocusedEntity(), PhasingPowerType.class).stream().anyMatch(pp -> pp.getRenderType() == PhasingPowerType.RenderType.BLINDNESS)) {
 //                if(MiscUtil.getInWallBlockState((Player)camera.getFocusedEntity()) != null) {

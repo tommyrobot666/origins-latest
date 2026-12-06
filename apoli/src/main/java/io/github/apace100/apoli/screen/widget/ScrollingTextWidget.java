@@ -3,7 +3,7 @@
 //import io.github.apace100.apoli.util.TextAlignment;
 //import net.fabricmc.api.EnvType;
 //import net.fabricmc.api.Environment;
-//import net.minecraft.client.font.TextRenderer;
+//import net.minecraft.client.font.Font;
 //import net.minecraft.client.gui.GuiGraphicsExtractor;
 //import net.minecraft.client.gui.widget.AbstractTextWidget;
 //import net.minecraft.network.chat.Component;
@@ -18,7 +18,7 @@
 //    private TextAlignment textAlignment = TextAlignment.CENTER;
 //    private final boolean hasShadow;
 //
-//    public ScrollingTextWidget(int x, int y, int width, int height, Component text, boolean hasShadow, TextRenderer textRenderer) {
+//    public ScrollingTextWidget(int x, int y, int width, int height, Component text, boolean hasShadow, Font textRenderer) {
 //        super(x, y, width, height, text, textRenderer);
 //        this.hasShadow = hasShadow;
 //    }
@@ -44,7 +44,7 @@
 //        return false;
 //    }
 //
-//    protected static void drawScrollingText(GuiGraphicsExtractor context, TextRenderer textRenderer, Component text, TextAlignment textAlignment, int left, int top, int right, int bottom, int color, boolean hasShadow) {
+//    protected static void drawScrollingText(GuiGraphicsExtractor context, Font textRenderer, Component text, TextAlignment textAlignment, int left, int top, int right, int bottom, int color, boolean hasShadow) {
 //
 //        int textWidth = textRenderer.getWidth(text);
 //

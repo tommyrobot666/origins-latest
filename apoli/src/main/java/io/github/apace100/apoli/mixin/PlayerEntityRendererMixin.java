@@ -23,7 +23,7 @@
 //import net.minecraft.client.render.entity.EntityRendererFactory;
 //import net.minecraft.client.render.entity.LivingEntityRenderer;
 //import net.minecraft.client.render.entity.PlayerRenderer;
-//import net.minecraft.client.render.entity.model.BipedEntityModel;
+//import net.minecraft.client.render.entity.model.HumanoidModel;
 //import net.minecraft.client.render.entity.model.PlayerModel;
 //import net.minecraft.client.util.math.MatrixStack;
 //import net.minecraft.world.entity.Pose;
@@ -90,7 +90,7 @@
 //    }
 //
 //    @ModifyReturnValue(method = "getArmPose", at = @At("RETURN"))
-//    private static BipedEntityModel.ArmPose apoli$overrideArmPose(BipedEntityModel.ArmPose original, AbstractClientPlayer player) {
+//    private static HumanoidModel.ArmPose apoli$overrideArmPose(HumanoidModel.ArmPose original, AbstractClientPlayer player) {
 //        return ArmPoseReference
 //            .getArmPose(player)
 //            .orElse(original);
