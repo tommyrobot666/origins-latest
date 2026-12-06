@@ -22,11 +22,14 @@
     "internal.DefaultAttributeRegistryAccessor"
   ],
   "client": [
+    "AvatarRendererMixin",
     "ClientPlayerAccessor",
     "HudMixin",
+    "HumanoidRenderStateMixin",
     "KeyBindingAccessor",
     "MinecraftClientMixin",
-    "MultiPlayerGameModeAccessor"
+    "MultiPlayerGameModeAccessor",
+    "power.type.ElytraFlightPowerTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
