@@ -131,7 +131,8 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
     }
 
     @WrapMethod(method = "moveTowardsClosestSpace")
-    protected void apoli$ignorePhasingEntities(double x, double y, double z, Operation<Void> original, @Local BlockPos pos) {
+    protected void apoli$ignorePhasingEntities(double x, double y, double z, Operation<Void> original) {
+        BlockPos pos = BlockPos.containing(x, y, z);
 
         if (PowerHolderComponent.hasPowerType((Entity) (Object) this, PhasingPowerType.class, p -> p.doesApply(pos))) {
             return;

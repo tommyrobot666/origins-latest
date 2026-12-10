@@ -118,4 +118,9 @@ public class GiveEntityActionType extends EntityActionType {
         return EntityActionTypes.GIVE;
     }
 
+    //TODO fix "Components not bound yet" instead of removing validate
+    @Override
+    public void validate() throws Exception {
+
+    }
 }

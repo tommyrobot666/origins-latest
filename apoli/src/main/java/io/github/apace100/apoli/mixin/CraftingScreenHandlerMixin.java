@@ -27,11 +27,10 @@ import java.util.LinkedList;
 @Mixin(CraftingMenu.class)
 public abstract class CraftingScreenHandlerMixin extends RecipeBookMenu implements ScreenHandlerUsabilityOverride {
 
+    @Shadow @Final private Player player;
     @Shadow
     @Final
-    private CraftingContainer input;
-
-    @Shadow @Final private Player player;
+    private ContainerLevelAccess access;
     @Unique
     private boolean apoli$canUse = false;
 
@@ -75,7 +74,7 @@ public abstract class CraftingScreenHandlerMixin extends RecipeBookMenu implemen
 
     @ModifyVariable(method = "quickMoveStack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;onQuickCraft(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V", ordinal = 0), ordinal = 1)
     private ItemStack apoli$modifyResultStackOnQuickMove(ItemStack original, Player player, int slotId, @Local Slot slot) {
-        return ModifyCraftingPowerType.executeAfterCraftingAction(player, input, slot, original);
+        return ModifyCraftingPowerType.executeAfterCraftingAction(player, ((CraftingContainer) slot.container), slot, original);
     }
 
 }

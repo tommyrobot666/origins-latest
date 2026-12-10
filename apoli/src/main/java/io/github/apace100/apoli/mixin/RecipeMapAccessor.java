@@ -13,4 +13,6 @@ import java.util.Map;
 public interface RecipeMapAccessor {
     @Accessor
     Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> getByKey();
+    @Accessor
+    void setByKey(Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> val);
 }

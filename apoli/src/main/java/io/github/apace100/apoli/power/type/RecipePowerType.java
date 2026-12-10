@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class RecipePowerType extends PowerType implements Prioritized<RecipePowerType> {
@@ -87,9 +88,11 @@ public class RecipePowerType extends PowerType implements Prioritized<RecipePowe
 
         }
 
-        ((RecipeMapAccessor) ((RecipeManagerAccessor) recipeManager).getRecipes()).getByKey().replaceAll(
+        HashMap<ResourceKey<Recipe<?>>, RecipeHolder<?>> newRecipes = new HashMap<>(((RecipeMapAccessor) ((RecipeManagerAccessor) recipeManager).getRecipes()).getByKey());
+        newRecipes.replaceAll(
                 (key,recipe) -> recipeEntriesById.get(key)
         );
+        ((RecipeMapAccessor) ((RecipeManagerAccessor) recipeManager).getRecipes()).setByKey(newRecipes);
 
     }
 
