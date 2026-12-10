@@ -131,7 +131,7 @@ public class PowerTypes {
     public static final PowerConfiguration<TargetActionOnHitPowerType> TARGET_ACTION_ON_HIT = register(PowerConfiguration.of(Apoli.identifier("target_action_on_hit"), TargetActionOnHitPowerType.DATA_FACTORY));
     public static final PowerConfiguration<ToggleNightVisionPowerType> TOGGLE_NIGHT_VISION = register(PowerConfiguration.of(Apoli.identifier("toggle_night_vision"), ToggleNightVisionPowerType.DATA_FACTORY));
     public static final PowerConfiguration<TogglePowerType> TOGGLE = register(PowerConfiguration.of(Apoli.identifier("toggle"), TogglePowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<TooltipPowerType> TOOLTIP = register(PowerConfiguration.of(Apoli.identifier("tooltip"), TooltipPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<TooltipPowerType> TOOLTIP = register(PowerConfiguration.of(Apoli.identifier("tooltip"), TooltipPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<WalkOnFluidPowerType> WALK_ON_FLUID = register(PowerConfiguration.of(Apoli.identifier("walk_on_fluid"), WalkOnFluidPowerType.DATA_FACTORY));
 
     public static void register() {

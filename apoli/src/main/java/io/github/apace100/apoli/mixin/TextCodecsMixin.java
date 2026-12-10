@@ -14,10 +14,10 @@
 //
 //import java.util.Arrays;
 //
-//@Mixin(TextCodecs.class)
+//@Mixin(ComponentSerialization.class)
 //public abstract class TextCodecsMixin {
 //
-//	@ModifyArg(method = "createCodec", at = @At(value = "INVOKE", target = "Lnet/minecraft/text/TextCodecs;dispatchingCodec([Lnet/minecraft/util/StringRepresentable;Ljava/util/function/Function;Ljava/util/function/Function;Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"))
+//	@ModifyArg(method = "createCodec", at = @At(value = "INVOKE", target = "Lnet/minecraft/text/ComponentSerialization;dispatchingCodec([Lnet/minecraft/util/StringRepresentable;Ljava/util/function/Function;Ljava/util/function/Function;Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"))
 //	private static StringRepresentable[] apoli$addCustomTypes(StringRepresentable[] original) {
 //
 //		StringRepresentable[] copy = Arrays.copyOf(original, original.length + 1);

@@ -32,6 +32,7 @@
     "ClientPlayerEntityMixin",
     "HudMixin",
     "HumanoidRenderStateMixin",
+    "ItemStackMixinClient",
     "KeyBindingAccessor",
     "MinecraftClientMixin",
     "MultiPlayerGameModeAccessor",

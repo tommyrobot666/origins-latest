@@ -132,7 +132,7 @@
 //                world.setBlockState(pos, originalState.with(property, propValue)),
 //            () -> {
 //
-//                RegistryOps<JsonElement> jsonOps = world.getRegistryManager().getOps(JsonOps.INSTANCE);
+//                RegistryOps<JsonElement> jsonOps = world.getRegistryManager().createSerializationContext(JsonOps.INSTANCE);
 //                Optional<JsonElement> blockActionJson = BlockAction.DATA_TYPE.write(jsonOps, this.getAction()).result();
 //
 //                Apoli.LOGGER.warn("Couldn't set enum property \"{}\" of block at {} to \"{}\" (with block action {})! Expected value to be any of {}", property.getName(), pos.toShortString(), name, blockActionJson.map(JsonElement::toString).orElse("<unknown>"), property.getValues().stream().map(StringRepresentable::asString).collect(Collectors.joining(", ")));
