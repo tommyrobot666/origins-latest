@@ -2,6 +2,7 @@ package io.github.apace100.apoli.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -11,6 +12,9 @@ import io.github.apace100.apoli.power.type.*;
 import io.github.apace100.apoli.util.ArmPoseReference;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.util.ARGB;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
@@ -21,11 +25,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.scores.Team;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -63,13 +68,19 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
 
     @Shadow public abstract EntityType<?> getType();
 
+    @Shadow
+    public abstract Vec3 position();
+
+    @Shadow
+    private Vec3 position;
+
     @ModifyReturnValue(method = "fireImmune()Z", at = @At("RETURN"))
     private boolean apoli$makeFullyFireImmune(boolean original) {
         return original
             || PowerHolderComponent.hasPowerType((Entity) (Object) this, FireImmunityPowerType.class);
     }
 
-    @ModifyReturnValue(method = "isTouchingWater", at = @At("RETURN"))
+    @ModifyReturnValue(method = "isInWater", at = @At("RETURN"))
     private boolean apoli$makeEntitiesIgnoreWater(boolean original) {
 
         if (!(this instanceof WaterMovingEntity waterMovingEntity)) {
@@ -81,22 +92,23 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
 
     }
 
-    @Inject(method = "fall", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;onLandedUpon(Lnet/minecraft/world/Level;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;F)V"))
+    @Inject(method = "checkFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;fallOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;D)V"))
     private void invokeActionOnLand(CallbackInfo ci) {
         PowerHolderComponent.withPowerTypes((Entity) (Object) this, ActionOnLandPowerType.class, p -> true, ActionOnLandPowerType::executeAction);
     }
 
-    @ModifyReturnValue(method = "isInvulnerableTo", at = @At("RETURN"))
+    @ModifyReturnValue(method = "isInvulnerableToBase", at = @At("RETURN"))
     private boolean apoli$makeEntitiesInvulnerable(boolean original, DamageSource source) {
         return original
             || PowerHolderComponent.hasPowerType((Entity) (Object) this, InvulnerabilityPowerType.class, p -> p.doesApply(source));
     }
 
-    @ModifyExpressionValue(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isWet()Z"))
-    private boolean apoli$preventExtinguishingFromPowerSwimming(boolean original) {
-        return original
-            && !(this.isSwimming() && PowerHolderComponent.hasPowerType((Entity) (Object) this, SwimmingPowerType.class));
-    }
+    //TODO what was this even doing??????
+//    @ModifyExpressionValue(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isWet()Z"))
+//    private boolean apoli$preventExtinguishingFromPowerSwimming(boolean original) {
+//        return original
+//            && !(this.isSwimming() && PowerHolderComponent.hasPowerType((Entity) (Object) this, SwimmingPowerType.class));
+//    }
 
     @ModifyReturnValue(method = "isInvisible", at = @At("RETURN"))
     private boolean apoli$invisibility(boolean original) {
@@ -104,7 +116,7 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
             || PowerHolderComponent.hasPowerType((Entity) (Object) this, InvisibilityPowerType.class);
     }
 
-    @WrapOperation(method = "isInvisibleTo", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isInvisible()Z"))
+    @WrapOperation(method = "isInvisibleTo", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isInvisible()Z"))
     private boolean apoli$specificallyInvisibleTo(Entity entity, Operation<Boolean> original, Player viewer) {
 
         List<InvisibilityPowerType> invisibilityPowers = PowerHolderComponent.getPowerTypes(entity, InvisibilityPowerType.class, true);
@@ -118,25 +130,25 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
 
     }
 
-    //  TODO: Use MixinExtras' @WrapMethod from its new beta releases -eggohito
-    @Inject(method = "pushOutOfBlocks", at = @At(value = "NEW", target = "()Lnet/minecraft/util/math/BlockPos$Mutable;"), cancellable = true)
-    protected void apoli$ignorePhasingEntities(double x, double y, double z, CallbackInfo ci, @Local BlockPos pos) {
+    @WrapMethod(method = "moveTowardsClosestSpace")
+    protected void apoli$ignorePhasingEntities(double x, double y, double z, Operation<Void> original, @Local BlockPos pos) {
 
         if (PowerHolderComponent.hasPowerType((Entity) (Object) this, PhasingPowerType.class, p -> p.doesApply(pos))) {
-            ci.cancel();
+            return;
         }
 
+        original.call(x,y,z);
     }
 
-    @Redirect(method = "method_30022", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockState;getCollisionShape(Lnet/minecraft/world/BlockGetter;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/shape/VoxelShape;"))
-    private VoxelShape preventPhasingSuffocation(BlockState state, BlockGetter world, BlockPos pos) {
+    @Redirect(method = "isColliding", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;"))
+    private VoxelShape preventPhasingSuffocation(BlockState state, BlockGetter world, BlockPos pos, CollisionContext collisionContext) {
         return state.getCollisionShape(world, pos, CollisionContext.of((Entity)(Object)this));
     }
 
     @ModifyVariable(method = "move", at = @At("HEAD"), argsOnly = true)
-    private Vec3 modifyMovementVelocity(Vec3 original, MovementType movementType) {
+    private Vec3 modifyMovementVelocity(Vec3 original, MoverType movementType) {
 
-        if (movementType != MovementType.SELF) {
+        if (movementType != MoverType.SELF) {
             return original;
         }
 
@@ -148,15 +160,15 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
 
     }
 
-    @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getLandingPos()Lnet/minecraft/util/math/BlockPos;"))
-    private void forceGrounded(MovementType movementType, Vec3 movement, CallbackInfo ci) {
+    @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getOnPosLegacy()Lnet/minecraft/core/BlockPos;"))
+    private void forceGrounded(MoverType movementType, Vec3 movement, CallbackInfo ci) {
         if(PowerHolderComponent.hasPowerType((Entity)(Object)this, GroundedPowerType.class)) {
             this.onGround = true;
         }
     }
 
     @Environment(EnvType.CLIENT)
-    @ModifyReturnValue(method = "getTeamColorValue", at = @At("RETURN"))
+    @ModifyReturnValue(method = "getTeamColor", at = @At("RETURN"))
     private int apoli$modifyGlowingColorFromPower(int original) {
 
         //  region Advised by @EdwinMindcraft: a solution for making the hook limited to WorldRenderer ONLY. Uncomment the code in this region when run into unexpected calls to Entity#getTeamColorValue to fix the problem.
@@ -173,9 +185,9 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
         Entity cameraEntity = Minecraft.getInstance().getCameraEntity();
         Entity renderedEntity = (Entity) (Object) this;
 
-        AbstractTeam team = renderedEntity.getScoreboardTeam();
+        Team team = renderedEntity.getTeam();
 
-        boolean hasTeamColor = team != null && team.getColor().getColorValue() != null;
+        boolean hasTeamColor = team != null && team.getColor().isPresent();
         int colorAmount = 0;
 
         float red = 0.0f;
@@ -211,17 +223,17 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
         }
 
         return colorAmount > 0
-            ? Mth.packRgb(red / colorAmount, green / colorAmount, blue / colorAmount)
+            ? ARGB.colorFromFloat(1f,red / colorAmount, green / colorAmount, blue / colorAmount)
             : original;
 
     }
 
-    @ModifyExpressionValue(method = "pushAwayFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isConnectedThroughVehicle(Lnet/minecraft/entity/Entity;)Z"))
+    @ModifyExpressionValue(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassengerOfSameVehicle(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean apoli$preventEntityPushing(boolean original, Entity fromEntity) {
         return original || PreventEntityCollisionPowerType.doesApply(fromEntity, (Entity) (Object) this);
     }
 
-    @ModifyReturnValue(method = "collidesWith", at = @At("RETURN"))
+    @ModifyReturnValue(method = "canCollideWith", at = @At("RETURN"))
     private boolean apoli$preventEntityCollision(boolean original, Entity other) {
         return !PreventEntityCollisionPowerType.doesApply((Entity) (Object) this, other) && original;
     }
@@ -276,7 +288,7 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
     private void apoli$setMovingFlags(CallbackInfo ci) {
 
         if (apoli$prevPos == null) {
-            this.apoli$prevPos = this.getPos();
+            this.apoli$prevPos = this.position();
             return;
         }
 
@@ -287,7 +299,7 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
         this.apoli$horizontalMovementValue = Math.sqrt(dx * dx + dz * dz);
         this.apoli$verticalMovementValue = Math.sqrt(dy * dy);
 
-        this.apoli$prevPos = this.getPos();
+        this.apoli$prevPos = this.position;
 
         if (this.apoli$horizontalMovementValue >= 0.01) {
             this.apoli$movingHorizontally = true;
@@ -310,9 +322,10 @@ public abstract class EntityMixin implements MovingEntity, ModifiedPoseHolder, C
 
     }
 
-    @WrapOperation(method = "handleFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityType;is(Lnet/minecraft/registry/tag/TagKey;)Z"))
-    private boolean apoli$fixEntityTypeCalls(EntityType<?> instance, TagKey<EntityType<?>> tag, Operation<Boolean> original) {
-        return this.getType().is(tag);
+    // TODO what is the point of this one?
+    @WrapOperation(method = "causeFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;is(Lnet/minecraft/tags/TagKey;)Z"))
+    private boolean apoli$fixEntityTypeCalls(Entity instance, TagKey tagKey, Operation<Boolean> original) {
+        return this.getType().builtInRegistryHolder().is(tagKey);
     }
 
     @Unique

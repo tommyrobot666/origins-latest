@@ -28,7 +28,7 @@ public class PowerTypes {
 //    public static final PowerConfiguration<ActionOnItemPickupPowerType> ACTION_ON_ITEM_PICKUP = register(PowerConfiguration.of(Apoli.identifier("action_on_item_pickup"), ActionOnItemPickupPowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionOnItemUsePowerType> ACTION_ON_ITEM_USE = register(PowerConfiguration.of(Apoli.identifier("action_on_item_use"), ActionOnItemUsePowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionOnKeyPressPowerType> ACTION_ON_KEY_PRESS = register(PowerConfiguration.of(Apoli.identifier("action_on_key_press"), ActionOnKeyPressPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<ActionOnLandPowerType> ACTION_ON_LAND = register(PowerConfiguration.of(Apoli.identifier("action_on_land"), ActionOnLandPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<ActionOnLandPowerType> ACTION_ON_LAND = register(PowerConfiguration.of(Apoli.identifier("action_on_land"), ActionOnLandPowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionOnWakeUpPowerType> ACTION_ON_WAKE_UP = register(PowerConfiguration.of(Apoli.identifier("action_on_wake_up"), ActionOnWakeUpPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ActionOverTimePowerType> ACTION_OVER_TIME = register(PowerConfiguration.of(Apoli.identifier("action_over_time"), ActionOverTimePowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionWhenDamageTakenPowerType> ACTION_WHEN_DAMAGE_TAKEN = register(PowerConfiguration.of(Apoli.identifier("action_when_damage_taken"), ActionWhenDamageTakenPowerType.DATA_FACTORY));
@@ -54,7 +54,7 @@ public class PowerTypes {
 //    public static final PowerConfiguration<FireProjectilePowerType> FIRE_PROJECTILE = register(PowerConfiguration.of(Apoli.identifier("fire_projectile"), FireProjectilePowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<FreezePowerType> FREEZE = register(PowerConfiguration.conditionedSimple(Apoli.identifier("freeze"), FreezePowerType::new));
 //    public static final PowerConfiguration<GameEventListenerPowerType> GAME_EVENT_LISTENER = register(PowerConfiguration.of(Apoli.identifier("game_event_listener"), GameEventListenerPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<GroundedPowerType> GROUNDED = register(PowerConfiguration.conditionedSimple(Apoli.identifier("grounded"), GroundedPowerType::new));
+    public static final PowerConfiguration<GroundedPowerType> GROUNDED = register(PowerConfiguration.conditionedSimple(Apoli.identifier("grounded"), GroundedPowerType::new));
     public static final PowerConfiguration<IgnoreWaterPowerType> IGNORE_WATER = register(PowerConfiguration.conditionedSimple(Apoli.identifier("ignore_water"), IgnoreWaterPowerType::new));
     public static final PowerConfiguration<InventoryPowerType> INVENTORY = register(PowerConfiguration.of(Apoli.identifier("inventory"), InventoryPowerType.DATA_FACTORY));
     public static final PowerConfiguration<InvisibilityPowerType> INVISIBILITY = register(PowerConfiguration.of(Apoli.identifier("invisibility"), InvisibilityPowerType.DATA_FACTORY));
@@ -92,7 +92,7 @@ public class PowerTypes {
 //    public static final PowerConfiguration<ModifyMobEffectDurationPowerType> MODIFY_STATUS_EFFECT_DURATION = register(PowerConfiguration.of(Apoli.identifier("modify_status_effect_duration"), ModifyMobEffectDurationPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ModifySwimSpeedPowerType> MODIFY_SWIM_SPEED = register(PowerConfiguration.of(Apoli.identifier("modify_swim_speed"), ModifySwimSpeedPowerType.DATA_FACTORY));
     public static final PowerConfiguration<ModifyTypeTagPowerType> MODIFY_TYPE_TAG = register(PowerConfiguration.of(Apoli.identifier("modify_type_tag"), ModifyTypeTagPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<ModifyVelocityPowerType> MODIFY_VELOCITY = register(PowerConfiguration.of(Apoli.identifier("modify_velocity"), ModifyVelocityPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<ModifyVelocityPowerType> MODIFY_VELOCITY = register(PowerConfiguration.of(Apoli.identifier("modify_velocity"), ModifyVelocityPowerType.DATA_FACTORY));
     public static final PowerConfiguration<NightVisionPowerType> NIGHT_VISION = register(PowerConfiguration.of(Apoli.identifier("night_vision"), NightVisionPowerType.DATA_FACTORY));
     public static final PowerConfiguration<OverlayPowerType> OVERLAY = register(PowerConfiguration.of(Apoli.identifier("overlay"), OverlayPowerType.DATA_FACTORY));
     public static final PowerConfiguration<OverrideHudTexturePowerType> STATUS_BAR_TEXTURE = register(PowerConfiguration.of(Apoli.identifier("status_bar_texture"), OverrideHudTexturePowerType.DATA_FACTORY));
@@ -105,7 +105,7 @@ public class PowerTypes {
 //    public static final PowerConfiguration<PreventBlockUsePowerType> PREVENT_BLOCK_USE = register(PowerConfiguration.of(Apoli.identifier("prevent_block_use"), PreventBlockUsePowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<PreventDeathPowerType> PREVENT_DEATH = register(PowerConfiguration.of(Apoli.identifier("prevent_death"), PreventDeathPowerType.DATA_FACTORY));
     public static final PowerConfiguration<PreventElytraFlightPowerType> PREVENT_ELYTRA_FLIGHT = register(PowerConfiguration.of(Apoli.identifier("prevent_elytra_flight"), PreventElytraFlightPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<PreventEntityCollisionPowerType> PREVENT_ENTITY_COLLISION = register(PowerConfiguration.of(Apoli.identifier("prevent_entity_collision"), PreventEntityCollisionPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<PreventEntityCollisionPowerType> PREVENT_ENTITY_COLLISION = register(PowerConfiguration.of(Apoli.identifier("prevent_entity_collision"), PreventEntityCollisionPowerType.DATA_FACTORY));
     public static final PowerConfiguration<PreventEntityRenderPowerType> PREVENT_ENTITY_RENDER = register(PowerConfiguration.of(Apoli.identifier("prevent_entity_render"), PreventEntityRenderPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<PreventEntitySelectionPowerType> PREVENT_ENTITY_SELECTION = register(PowerConfiguration.of(Apoli.identifier("prevent_entity_selection"), PreventEntitySelectionPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<PreventEntityUsePowerType> PREVENT_ENTITY_USE = register(PowerConfiguration.of(Apoli.identifier("prevent_entity_use"), PreventEntityUsePowerType.DATA_FACTORY));

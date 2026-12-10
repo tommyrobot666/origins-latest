@@ -186,7 +186,7 @@
 //            if (this.isSwimming()) {
 //                this.fallDistance = 0.0F;
 //                Vec3 look = this.getRotationVector();
-//                move(MovementType.SELF, new Vec3(look.x/4, look.y/4, look.z/4));
+//                move(MoverType.SELF, new Vec3(look.x/4, look.y/4, look.z/4));
 //            }
 //        } else if(PowerHolderComponent.hasPowerType(this, IgnoreWaterPowerType.class)) {
 //            this.setSwimming(false);
