@@ -22,6 +22,7 @@ import net.minecraft.client.player.ItemActivation;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.stats.StatsCounter;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Input;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,56 +32,57 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 import java.util.function.Predicate;
 
 @Mixin(LocalPlayer.class)
-public abstract class ClientPlayerMixin extends AbstractClientPlayer implements WaterMovingEntity, CustomToastViewer {
+public abstract class ClientPlayerEntityMixin extends AbstractClientPlayer implements WaterMovingEntity, CustomToastViewer {
 
     @Unique
     private boolean apoli$isMoving = false;
 
-    @Shadow
-    @Final
-    protected Minecraft client;
-
-    @Shadow
-    protected abstract boolean isWalking();
-
     @Shadow @Final private ClientRecipeBook recipeBook;
 
-    private ClientPlayerMixin(ClientLevel world, GameProfile profile) {
+    private ClientPlayerEntityMixin(ClientLevel world, GameProfile profile) {
         super(world, profile);
     }
 
-//    @Inject(at = @At("HEAD"), method = "Lnet/minecraft/world/entity/Entity;isEyeInFluid(Lnet/minecraft/tags/TagKey;)Z", cancellable = true)
-//    private void allowSwimming(CallbackInfoReturnable<Boolean> cir)  {
-//        if(PowerHolderComponent.hasPowerType(this, SwimmingPowerType.class)) {
-//            cir.setReturnValue(true);
-//        } else if(PowerHolderComponent.hasPowerType(this, IgnoreWaterPowerType.class)) {
-//            cir.setReturnValue(false);
-//        }
-//    }
+    // method = "isSwimming"
+    //TODO is this the right method to inject into?
+    @Inject(at = @At("HEAD"), method = "shouldStopSwimSprinting", cancellable = true)
+    private void allowSwimming(CallbackInfoReturnable<Boolean> cir)  {
+        if(PowerHolderComponent.hasPowerType(this, SwimmingPowerType.class)) {
+            cir.setReturnValue(true);
+        } else if(PowerHolderComponent.hasPowerType(this, IgnoreWaterPowerType.class)) {
+            cir.setReturnValue(false);
+        }
+    }
 
-    @Inject(at = @At("HEAD"), method = "Lnet/minecraft/world/entity/LivingEntity;travel(Lnet/minecraft/world/phys/Vec3;)V")
+
+    //TODO fix method targets of apoli$isMoving = idc
+/*
+    @Inject(method = "Lnet/minecraft/world/entity/player/Player;travel(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"))
     private void beginMovementPhase(CallbackInfo ci) {
         apoli$isMoving = true;
     }
 
-    @Inject(at = @At("TAIL"), method = "Lnet/minecraft/world/entity/LivingEntity;travel(Lnet/minecraft/world/phys/Vec3;)V")
+    @Inject(method = "Lnet/minecraft/world/entity/LivingEntity;travel(Lnet/minecraft/world/phys/Vec3;)V", at = @At("TAIL"))
     private void endMovementPhase(CallbackInfo ci) {
         apoli$isMoving = false;
     }
+ */
 
     @Override
     public boolean apoli$isInMovementPhase() {
         return apoli$isMoving;
     }
 
-    @Redirect(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerAbilities;getFlySpeed()F"))
-    private float modifyFlySpeed(PlayerAbilities playerAbilities){
-        return PowerHolderComponent.modify(this, ModifyAirSpeedPowerType.class, playerAbilities.getFlySpeed());
+    // or at Lnet/minecraft/world/entity/player/Player;getFlyingSpeed()F
+    @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Abilities;getFlyingSpeed()F"))
+    private float modifyFlySpeed(Abilities abilities){
+        return PowerHolderComponent.modify(this, ModifyAirSpeedPowerType.class, abilities.getFlyingSpeed());
     }
 
     @Override
@@ -88,24 +90,24 @@ public abstract class ClientPlayerMixin extends AbstractClientPlayer implements 
         Minecraft client = Minecraft.getInstance();
         client.execute(() -> {
             CustomToast toast = new CustomToast(toastData);
-            client.getToastManager().add(toast);
+            client.gui.toastManager().addToast(toast);
         });
     }
 
-    @Inject(method = "tickMovement", at = @At("HEAD"))
+    @Inject(method = "aiStep", at = @At("HEAD"))
     private void apoli$cacheSprintingPowers(CallbackInfo ci, @Share("sprintingPowers") LocalRef<List<SprintingPowerType>> sprintingPowersRef, @Share("preventSprinting") LocalBooleanRef preventSprintingRef) {
         sprintingPowersRef.set(PowerHolderComponent.getPowerTypes(this, SprintingPowerType.class));
         preventSprintingRef.set(PowerHolderComponent.hasPowerType(this, PreventSprintingPowerType.class));
     }
 
-    @ModifyExpressionValue(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/LocalPlayer;canStartSprinting()Z"))
+    @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;canStartSprinting()Z"))
     private boolean apoli$allowActivePowerSprinting(boolean original, @Share("sprintingPowers") LocalRef<List<SprintingPowerType>> sprintingPowersRef, @Share("preventSprinting") LocalBooleanRef preventSprintingRef) {
-        return original || (this.isWalking() && sprintingPowersRef.get()
+        return original || (this.hasEnoughFoodToDoExhaustiveManoeuvres() && sprintingPowersRef.get()
             .stream()
             .anyMatch(SprintingPowerType::shouldRequireInput));
     }
 
-    @Inject(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/LocalPlayer;isSprinting()Z"))
+    @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z"))
     private void apoli$allowPassivePowerSprinting(CallbackInfo ci, @Share("sprintingPowers") LocalRef<List<SprintingPowerType>> sprintingPowersRef, @Share("preventSprinting") LocalBooleanRef preventSprintingRef) {
 
         if (this.isSprinting() || preventSprintingRef.get()) {
@@ -118,13 +120,13 @@ public abstract class ClientPlayerMixin extends AbstractClientPlayer implements 
 
     }
 
-    @ModifyExpressionValue(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/LocalPlayer;canSprint()Z"))
+    @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;canStartSprinting()Z"))
     private boolean apoli$accountForSprintingPowersWhenCancelling(boolean original, @Share("sprintingPowers") LocalRef<List<SprintingPowerType>> sprintingPowersRef, @Share("preventSprinting") LocalBooleanRef preventSprintingRef) {
         return (original || !sprintingPowersRef.get().isEmpty())
             && !preventSprintingRef.get();
     }
 
-    @ModifyExpressionValue(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/LocalPlayer;isSneaking()Z"))
+    @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isShiftKeyDown()Z"))
     private boolean apoli$forceSneakingPose(boolean original) {
         return original || PosePowerType.hasEntityPose(this, Pose.CROUCHING);
     }

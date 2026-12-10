@@ -25,7 +25,7 @@
   "client": [
     "AvatarRendererMixin",
     "ClientPlayerAccessor",
-    "ClientPlayerMixin",
+    "ClientPlayerEntityMixin",
     "HudMixin",
     "HumanoidRenderStateMixin",
     "KeyBindingAccessor",

@@ -283,7 +283,7 @@
 //    @Unique
 //    private boolean prevPowderSnowState = false;
 //
-//    @Inject(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getFrozenTicks()I"))
+//    @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getFrozenTicks()I"))
 //    private void freezeEntityFromPower(CallbackInfo ci) {
 //        if(PowerHolderComponent.hasPowerType(this, FreezePowerType.class)) {
 //            this.prevPowderSnowState = this.inPowderSnow;
@@ -291,7 +291,7 @@
 //        }
 //    }
 //
-//    @Inject(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;removePowderSnowSlow()V"))
+//    @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;removePowderSnowSlow()V"))
 //    private void unfreezeEntityFromPower(CallbackInfo ci) {
 //        if(PowerHolderComponent.hasPowerType(this, FreezePowerType.class)) {
 //            this.inPowderSnow = this.prevPowderSnowState;

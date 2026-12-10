@@ -22,12 +22,12 @@
 //        super(entityType, world);
 //    }
 //
-//    @WrapWithCondition(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/Mob;loot(Lnet/minecraft/entity/ItemEntity;)V"))
+//    @WrapWithCondition(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/Mob;loot(Lnet/minecraft/entity/ItemEntity;)V"))
 //    private boolean apoli$preventItemPickup(Mob mobEntity, ItemEntity itemEntity) {
 //        return !PreventItemPickupPowerType.doesPrevent(itemEntity, this);
 //    }
 //
-//    @WrapOperation(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/Mob;loot(Lnet/minecraft/entity/ItemEntity;)V"))
+//    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/Mob;loot(Lnet/minecraft/entity/ItemEntity;)V"))
 //    private void apoli$actionOnItemPickup(Mob mobEntity, ItemEntity itemEntity, Operation<Void> original) {
 //
 //        SlotAccess stackReference = InventoryUtil.createStackReference(itemEntity.getStack());
