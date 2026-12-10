@@ -6,7 +6,7 @@
 //import io.github.apace100.apoli.action.type.EntityActionType;
 //import io.github.apace100.apoli.action.type.EntityActionTypes;
 //import net.minecraft.world.entity.player.Player;
-//import net.minecraft.screen.CraftingScreenHandler;
+//import net.minecraft.screen.CraftingMenu;
 //import net.minecraft.screen.ScreenHandlerContext;
 //import net.minecraft.world.inventory.MenuConstructor;
 //import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
@@ -23,7 +23,7 @@
 //
 //            MenuConstructor handlerFactory = (syncId, playerInventory, _player) -> {
 //
-//                CraftingScreenHandler craftingScreenHandler = new CraftingScreenHandler(syncId, playerInventory, ScreenHandlerContext.create(player.level(), player.blockPosition()));
+//                CraftingMenu craftingScreenHandler = new CraftingMenu(syncId, playerInventory, ScreenHandlerContext.create(player.level(), player.blockPosition()));
 //                ((ScreenHandlerUsabilityOverride) craftingScreenHandler).apoli$canUse(true);
 //
 //                return craftingScreenHandler;

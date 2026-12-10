@@ -1,58 +1,59 @@
-//package io.github.apace100.apoli.mixin;
-//
-//import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-//import com.llamalad7.mixinextras.sugar.Share;
-//import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
-//import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-//import io.github.apace100.apoli.component.PowerHolderComponent;
-//import io.github.apace100.apoli.power.type.*;
-//import net.minecraft.advancement.criterion.PlayerHurtEntityCriterion;
-//import net.minecraft.world.entity.Entity;
-//import net.minecraft.world.entity.EntityType;
-//import net.minecraft.world.damagesource.DamageSource;//import net.minecraft.entity.decoration.InteractionEntity;
-//import net.minecraft.server.level.ServerPlayer;
-//import net.minecraft.world.level.Level;
-//import org.spongepowered.asm.mixin.Mixin;
-//import org.spongepowered.asm.mixin.injection.At;
-//import org.spongepowered.asm.mixin.injection.Inject;
-//import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-//
-//@Mixin(InteractionEntity.class)
-//public abstract class InteractionEntityMixin extends Entity {
-//
-//    private InteractionEntityMixin(EntityType<?> type, Level world) {
-//        super(type, world);
-//    }
-//
-//    @WrapWithCondition(method = "handleAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/advancement/criterion/PlayerHurtEntityCriterion;trigger(Lnet/minecraft/server/network/ServerPlayer;Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/damage/DamageSource;FFZ)V"))
-//    private boolean apoli$cacheDamageData(PlayerHurtEntityCriterion criterion, ServerPlayer player, Entity entity, DamageSource source, float dealt, float taken, boolean blocked, @Share("damageSource") LocalRef<DamageSource> damageSourceRef, @Share("damageDealt") LocalFloatRef damageDealtRef, @Share("damageTaken") LocalFloatRef damageTakenRef) {
-//
-//        damageSourceRef.set(source);
-//
+package io.github.apace100.apoli.mixin;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import io.github.apace100.apoli.component.PowerHolderComponent;
+import io.github.apace100.apoli.power.type.*;
+import net.minecraft.advancements.triggers.PlayerHurtEntityTrigger;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Interaction.class)
+public abstract class InteractionEntityMixin extends Entity {
+
+    private InteractionEntityMixin(EntityType<?> type, Level world) {
+        super(type, world);
+    }
+
+    @WrapWithCondition(method = "skipAttackInteraction", at = @At(value = "INVOKE", target = "Lnet/minecraft/advancements/triggers/PlayerHurtEntityTrigger;trigger(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V"))
+    private boolean apoli$cacheDamageData(PlayerHurtEntityTrigger instance, ServerPlayer player, Entity victim, DamageSource source, float originalDamage, float actualDamage, boolean blocked, @Share("damageSource") LocalRef<DamageSource> damageSourceRef, @Share("damageDealt") LocalFloatRef damageDealtRef, @Share("damageTaken") LocalFloatRef damageTakenRef) {
+
+        damageSourceRef.set(source);
+
 //        damageDealtRef.set(dealt);
 //        damageTakenRef.set(taken);
-//
-//        return true;
-//
-//    }
-//
-//    @Inject(method = "handleAttack", at = @At(value = "RETURN", ordinal = 0))
-//    private void apoli$invokeHitActions(Entity attacker, CallbackInfoReturnable<Boolean> cir, @Share("damageSource") LocalRef<DamageSource> damageSourceRef, @Share("damageDealt") LocalFloatRef damageDealtRef, @Share("damageTaken") LocalFloatRef damageTakenRef) {
-//
-//        DamageSource damageSource = damageSourceRef.get();
-//
-//        float damageDealt = damageDealtRef.get();
-//        float damageTaken = damageTakenRef.get();
-//
-//        PowerHolderComponent.withPowerTypes(this, ActionWhenHitPowerType.class, p -> p.doesApply(attacker, damageSource, damageTaken), p -> p.whenHit(attacker));
-//        PowerHolderComponent.withPowerTypes(attacker, ActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), p -> p.onHit(this));
-//
-//        PowerHolderComponent.withPowerTypes(this, ActionWhenDamageTakenPowerType.class, p -> p.doesApply(damageSource, damageTaken), ActionWhenDamageTakenPowerType::whenHit);
-//        PowerHolderComponent.withPowerTypes(this, AttackerActionWhenHitPowerType.class, p -> p.doesApply(damageSource, damageTaken), p -> p.whenHit(attacker));
-//
-//        PowerHolderComponent.withPowerTypes(attacker, SelfActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), SelfActionOnHitPowerType::onHit);
-//        PowerHolderComponent.withPowerTypes(attacker, TargetActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), p -> p.onHit(this));
-//
-//    }
-//
-//}
+
+        return true;
+
+    }
+
+    @Inject(method = "skipAttackInteraction", at = @At(value = "RETURN", ordinal = 0))
+    private void apoli$invokeHitActions(Entity attacker, CallbackInfoReturnable<Boolean> cir, @Share("damageSource") LocalRef<DamageSource> damageSourceRef, @Share("damageDealt") LocalFloatRef damageDealtRef, @Share("damageTaken") LocalFloatRef damageTakenRef) {
+
+        DamageSource damageSource = damageSourceRef.get();
+
+        float damageDealt = damageDealtRef.get();
+        float damageTaken = damageTakenRef.get();
+
+        PowerHolderComponent.withPowerTypes(this, ActionWhenHitPowerType.class, p -> p.doesApply(attacker, damageSource, damageTaken), p -> p.whenHit(attacker));
+        PowerHolderComponent.withPowerTypes(attacker, ActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), p -> p.onHit(this));
+
+        PowerHolderComponent.withPowerTypes(this, ActionWhenDamageTakenPowerType.class, p -> p.doesApply(damageSource, damageTaken), ActionWhenDamageTakenPowerType::whenHit);
+        PowerHolderComponent.withPowerTypes(this, AttackerActionWhenHitPowerType.class, p -> p.doesApply(damageSource, damageTaken), p -> p.whenHit(attacker));
+
+        PowerHolderComponent.withPowerTypes(attacker, SelfActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), SelfActionOnHitPowerType::onHit);
+        PowerHolderComponent.withPowerTypes(attacker, TargetActionOnHitPowerType.class, p -> p.doesApply(this, damageSource, damageDealt), p -> p.onHit(this));
+
+    }
+
+}

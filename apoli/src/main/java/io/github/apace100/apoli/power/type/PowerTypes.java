@@ -24,7 +24,7 @@ public class PowerTypes {
     public static final PowerConfiguration<ActionOnCallbackPowerType> ACTION_ON_CALLBACK = register(PowerConfiguration.of(Apoli.identifier("action_on_callback"), ActionOnCallbackPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ActionOnDeathPowerType> ACTION_ON_DEATH = register(PowerConfiguration.of(Apoli.identifier("action_on_death"), ActionOnDeathPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ActionOnEntityUsePowerType> ACTION_ON_ENTITY_USE = register(PowerConfiguration.of(Apoli.identifier("action_on_entity_use"), ActionOnEntityUsePowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<ActionOnHitPowerType> ACTION_ON_HIT = register(PowerConfiguration.of(Apoli.identifier("action_on_hit"), ActionOnHitPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<ActionOnHitPowerType> ACTION_ON_HIT = register(PowerConfiguration.of(Apoli.identifier("action_on_hit"), ActionOnHitPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ActionOnItemPickupPowerType> ACTION_ON_ITEM_PICKUP = register(PowerConfiguration.of(Apoli.identifier("action_on_item_pickup"), ActionOnItemPickupPowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionOnItemUsePowerType> ACTION_ON_ITEM_USE = register(PowerConfiguration.of(Apoli.identifier("action_on_item_use"), ActionOnItemUsePowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionOnKeyPressPowerType> ACTION_ON_KEY_PRESS = register(PowerConfiguration.of(Apoli.identifier("action_on_key_press"), ActionOnKeyPressPowerType.DATA_FACTORY));
@@ -32,8 +32,8 @@ public class PowerTypes {
     public static final PowerConfiguration<ActionOnWakeUpPowerType> ACTION_ON_WAKE_UP = register(PowerConfiguration.of(Apoli.identifier("action_on_wake_up"), ActionOnWakeUpPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ActionOverTimePowerType> ACTION_OVER_TIME = register(PowerConfiguration.of(Apoli.identifier("action_over_time"), ActionOverTimePowerType.DATA_FACTORY));
     public static final PowerConfiguration<ActionWhenDamageTakenPowerType> ACTION_WHEN_DAMAGE_TAKEN = register(PowerConfiguration.of(Apoli.identifier("action_when_damage_taken"), ActionWhenDamageTakenPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<ActionWhenHitPowerType> ACTION_WHEN_HIT = register(PowerConfiguration.of(Apoli.identifier("action_when_hit"), ActionWhenHitPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<AttackerActionWhenHitPowerType> ATTACKER_ACTION_WHEN_HIT = register(PowerConfiguration.of(Apoli.identifier("attacker_action_when_hit"), AttackerActionWhenHitPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<ActionWhenHitPowerType> ACTION_WHEN_HIT = register(PowerConfiguration.of(Apoli.identifier("action_when_hit"), ActionWhenHitPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<AttackerActionWhenHitPowerType> ATTACKER_ACTION_WHEN_HIT = register(PowerConfiguration.of(Apoli.identifier("attacker_action_when_hit"), AttackerActionWhenHitPowerType.DATA_FACTORY));
     public static final PowerConfiguration<AttributeModifyTransferPowerType> ATTRIBUTE_MODIFY_TRANSFER = register(PowerConfiguration.of(AttributeModifyTransferPowerType.ID, AttributeModifyTransferPowerType.DATA_FACTORY));
     public static final PowerConfiguration<AttributePowerType> ATTRIBUTE = register(PowerConfiguration.of(Apoli.identifier("attribute"), AttributePowerType.DATA_FACTORY));
     public static final PowerConfiguration<BurnPowerType> BURN = register(PowerConfiguration.of(Apoli.identifier("burn"), BurnPowerType.DATA_FACTORY));
@@ -119,7 +119,7 @@ public class PowerTypes {
 //    public static final PowerConfiguration<ReplaceLootTablePowerType> REPLACE_LOOT_TABLE = register(PowerConfiguration.of(Apoli.identifier("replace_loot_table"), ReplaceLootTablePowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ResourcePowerType> RESOURCE = register(PowerConfiguration.of(Apoli.identifier("resource"), ResourcePowerType.DATA_FACTORY));
     public static final PowerConfiguration<RestrictArmorPowerType> RESTRICT_ARMOR = register(PowerConfiguration.of(Apoli.identifier("restrict_armor"), RestrictArmorPowerType.DATA_FACTORY));
-//    public static final PowerConfiguration<SelfActionOnHitPowerType> SELF_ACTION_ON_HIT = register(PowerConfiguration.of(Apoli.identifier("self_action_on_hit"), SelfActionOnHitPowerType.DATA_FACTORY));
+    public static final PowerConfiguration<SelfActionOnHitPowerType> SELF_ACTION_ON_HIT = register(PowerConfiguration.of(Apoli.identifier("self_action_on_hit"), SelfActionOnHitPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<SelfActionOnKillPowerType> SELF_ACTION_ON_KILL = register(PowerConfiguration.of(Apoli.identifier("self_action_on_kill"), SelfActionOnKillPowerType.DATA_FACTORY));
     public static final PowerConfiguration<SelfGlowPowerType> SELF_GLOW = register(PowerConfiguration.of(Apoli.identifier("self_glow"), SelfGlowPowerType.DATA_FACTORY));
 //    public static final PowerConfiguration<ShaderPowerType> SHADER = register(PowerConfiguration.of(Apoli.identifier("shader"), ShaderPowerType.DATA_FACTORY));

@@ -4,19 +4,19 @@
 //import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //import io.github.apace100.apoli.component.PowerHolderComponent;
 //import io.github.apace100.apoli.power.type.EffectImmunityPowerType;
+//import net.minecraft.core.registries.BuiltInRegistries;
 //import net.minecraft.world.entity.Entity;
 //import net.minecraft.world.entity.LivingEntity;
-//import net.minecraft.entity.effect.InstantMobEffect;
-//import net.minecraft.core.registries.Registries;
 //import org.spongepowered.asm.mixin.Mixin;
 //
+//TODO why does it target a not existing class?
 //@Mixin(targets = "net.minecraft.entity.effect.InstantHealthOrDamageMobEffect")
 //public abstract class InstantHealthOrDamageMobEffectMixin {
 //
 //    @WrapMethod(method = "applyInstantEffect")
 //    private void apoli$instantEffectImmunity(Entity source, Entity attacker, LivingEntity target, int amplifier, double proximity, Operation<Void> original) {
 //
-//        if (!PowerHolderComponent.hasPowerType(target, EffectImmunityPowerType.class, p -> p.doesApply(Registries.STATUS_EFFECT.getEntry((InstantMobEffect) (Object) this)))) {
+//        if (!PowerHolderComponent.hasPowerType(target, EffectImmunityPowerType.class, p -> p.doesApply(BuiltInRegistries.MOB_EFFECT.get((InstantMobEffect) (Object) this)))) {
 //            original.call(source, attacker, target, amplifier, proximity);
 //        }
 //

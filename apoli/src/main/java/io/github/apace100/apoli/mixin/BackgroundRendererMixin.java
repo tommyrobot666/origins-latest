@@ -9,10 +9,7 @@
 //import io.github.apace100.apoli.util.MiscUtil;
 //import net.fabricmc.api.EnvType;
 //import net.fabricmc.api.Environment;
-//import net.minecraft.block.enums.FogType;
-//import net.minecraft.client.render.BackgroundRenderer;
-//import net.minecraft.client.render.Camera;
-//import net.minecraft.client.world.ClientLevel;
+//import net.minecraft.client.renderer.fog.FogRenderer;
 //import net.minecraft.world.entity.Entity;
 //import net.minecraft.world.entity.LivingEntity;
 //import net.minecraft.world.entity.player.Player;
@@ -25,7 +22,7 @@
 //
 //import java.util.List;
 //
-//@Mixin(BackgroundRenderer.class)
+//@Mixin(FogRenderer.class)
 //@Environment(EnvType.CLIENT)
 //public abstract class BackgroundRendererMixin {
 //

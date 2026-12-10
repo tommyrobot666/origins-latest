@@ -8,7 +8,7 @@
 //import io.github.apace100.calio.data.SerializableData;
 //import io.github.apace100.calio.data.SerializableDataTypes;
 //import net.minecraft.component.type.EquipmentSlotGroup;
-//import net.minecraft.item.Equipment;
+//import net.minecraft.item.Equipable;
 //import org.jetbrains.annotations.NotNull;
 //
 //import java.util.Optional;
@@ -33,7 +33,7 @@
 //
 //    @Override
 //    public boolean test(ItemConditionContext context) {
-//        Equipment equipment = Equipment.fromStack(context.stack());
+//        Equipable equipment = Equipable.fromStack(context.stack());
 //        return equipment != null
 //            && equipmentSlot.map(slot -> slot.matches(equipment.getSlotType())).orElse(true);
 //    }
